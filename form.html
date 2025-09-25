@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription - BitGO</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <style>
+      * {
+        font-family: "Roboto", sans-serif;
+        margin: 0;
+        padding: 0;
+        text-transform: capitalize;
+        outline: none;
+        box-sizing: border-box;
+      }
+      a {
+        text-decoration: none;
+      }
+      ul {
+        list-style: none;
+      }
+      *::selection {
+        background: #dca1;
+        color: #fff;
+      }
+
+      html {
+        font-size: 62.5%;
+        overflow-x: hidden;
+        width: 100vw;
+      }
+      body {
+        background: #f5f8fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+      .logo-container {
+        text-align: center; /* Centrage horizontal du contenu */
+        width: 100%;
+      }
+
+      .login-form-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        width: 30%;
+        max-width: 450px;
+        position: relative;
+        z-index: 1000;
+      }
+
+      .logo {
+        display: inline-block;
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .logo a {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: #2c3e50;
+      }
+
+      .logo i {
+        color: #2e86de;
+        margin-right: 8px;
+      }
+
+      .form-header h3 {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #999;
+        margin-bottom: 25px;
+      }
+
+      .form-header h3 span {
+        color: #333;
+        font-weight: 700;
+      }
+
+      .form-toggle {
+        display: flex;
+        background: #f1f2f6;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        overflow: hidden;
+      }
+
+      .form-toggle-btn {
+        flex: 1;
+        padding: 12px 0;
+        text-align: center;
+        font-size: 1.6rem;
+        color: #7f8c8d;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .form-toggle-btn.active {
+        background: #2e86de;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .form-section {
+        display: none;
+      }
+
+      .form-section.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .form-section input {
+        font-size: 1.6rem;
+        width: 100%;
+        padding: 12px 15px;
+        color: #333;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+
+      .form-section input:focus {
+        border-color: #2e86de;
+        box-shadow: 0 0 0 2px rgba(46, 134, 222, 0.2);
+      }
+
+      .terms {
+        font-size: 1rem;
+        color: #7f8c8d;
+        text-align: center;
+        margin: 15px 0;
+        line-height: 1.6;
+      }
+
+      .terms a {
+        color: #2e86de;
+        font-weight: 500;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px 0;
+        background: #2e86de;
+        color: #fff;
+        font-size: 1.6rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .submit-btn:hover {
+        background: #1a73e8;
+      }
+
+      .switch-form {
+        text-align: center;
+        font-size: 1rem;
+        color: #7f8c8d;
+        margin-top: 20px;
+      }
+
+      .switch-form a {
+        color: #2e86de;
+        font-weight: 600;
+      }
+
+      @media (max-width: 480px) {
+        .login-form-container {
+          padding: 20px;
+          width: 95%;
+        }
+
+        .form-toggle-btn {
+          font-size: 1.4rem;
+          padding: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo-container">
+      <div class="logo">
+        <a href="#"><i class="fa-solid fa-bitcoin-sign"></i> BitGO.</a>
+      </div>
+    </div>
+    <div class="login-form-container">
+      <div class="form-header">
+        <h3>Sign up for <span>BitGO</span> account</h3>
+      </div>
+
+      <div class="form-toggle">
+        <div class="form-toggle-btn active" data-form="personnal">Personal</div>
+        <div class="form-toggle-btn" data-form="business">Business</div>
+      </div>
+
+      <!-- Formulaire Personnel -->
+      <div class="form-section active" id="personnal-form">
+        <form id="personalForm">
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Create Password"
+            required
+          />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            required
+          />
+
+          <p class="terms">
+            By registering you agree to BitGO's <a href="#">Terms of Use</a> &
+            <a href="#">Pricing</a>
+          </p>
+
+          <button type="submit" class="submit-btn">Sign up</button>
+
+          <p class="switch-form">
+            Already have an account? <a href="#">Log in</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Formulaire Business -->
+      <div class="form-section" id="business-form">
+        <form id="businessForm">
+          <input
+            type="text"
+            name="company"
+            placeholder="Company Name"
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Adress Email"
+            required
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Create Password"
+            required
+          />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            required
+          />
+
+          <p class="terms">
+            By registering you agree to BitGO's <a href="#">Terms of Use</a> &
+            <a href="#">Pricing</a>
+          </p>
+
+          <button type="submit" class="submit-btn">Sign up</button>
+
+          <p class="switch-form">
+            Already have an account? <a href="#">Log in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Sélection des boutons de bascule
+        const toggleButtons = document.querySelectorAll(".form-toggle-btn");
+        const formSections = document.querySelectorAll(".form-section");
+
+        // Fonction pour basculer entre les formulaires
+        function toggleForm(formType) {
+          // Mettre à jour les boutons actifs
+          toggleButtons.forEach((btn) => {
+            if (btn.dataset.form === formType) {
+              btn.classList.add("active");
+            } else {
+              btn.classList.remove("active");
+            }
+          });
+
+          // Afficher/masquer les formulaires
+          formSections.forEach((section) => {
+            if (section.id === `${formType}-form`) {
+              section.classList.add("active");
+            } else {
+              section.classList.remove("active");
+            }
+          });
+        }
+
+        // Ajout des écouteurs d'événements aux boutons
+        toggleButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const formType = this.dataset.form;
+            toggleForm(formType);
+          });
+        });
+
+        // Gestion de la soumission des formulaires
+        document
+          .getElementById("personalForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Personal form submitted successfully!");
+          });
+
+        document
+          .getElementById("businessForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Business form submitted successfully!");
+          });
+      });
+    </script>
+  </body>
+</html>

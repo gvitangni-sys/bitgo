@@ -1,0 +1,241 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+* {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  text-transform: capitalize;
+  outline: none;
+  box-sizing: border-box;
+}
+a {
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+*::selection {
+  background: #dca1;
+  color: #fff;
+}
+
+html {
+  font-size: 62.5%;
+  overflow-x: hidden;
+  width: 100vw;
+}
+body {
+  background: #fff;
+}
+
+section {
+  padding: 70px 8%;
+}
+.btn {
+  margin-left: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #000;
+  background: #999;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 0 1px rgba(214, 214, 214, 0.183);
+}
+header {
+  position: fixed;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  background: rgba(49, 45, 41, 0.493);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  z-index: 1000;
+}
+.navbar ul {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar ul li {
+  margin: 0 1rem;
+}
+.navbar ul li a {
+  font-size: 16px;
+  color: #f6f6f6;
+  transition: all 0.4s;
+}
+.navbar ul li a:hover {
+  color: #dca1;
+}
+
+.logo {
+  width: 50%;
+}
+.logo a {
+  font-size: 32px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.logo i {
+  font-size: 14px;
+  color: #fff;
+  background: blue;
+  padding: 6px 10px;
+  border-radius: 30% 5% 45% 20% / 75% 5% 95% 50%;
+}
+.login {
+  margin-right: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 40px;
+  border: 2px solid #fff;
+  border-radius: 25px;
+}
+.login a {
+  font-size: 16px;
+  color: #f6f6f6;
+}
+
+/* login-form-container */
+
+.login-form-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-height: 100vh;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 22px 17px 24px 0px rgba(176, 164, 164, 1);
+}
+.login-form-container form {
+  margin: 18px;
+  padding: 12px 24px;
+  border-radius: 5px;
+  background: #fff;
+  width: 30%;
+}
+
+.login-form-container form h3 {
+  text-align: center;
+  font-size: 16px;
+  padding: 1rem 0;
+}
+.login-form-container form h3 span {
+  color: #999;
+  font-weight: bolder;
+}
+.login-form-container .form-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-form-container form .form-button a {
+  padding: 0.7rem 2rem;
+  font-size: 1.7rem;
+  color: #999;
+  background: #eee;
+  transition: 0.4s ease;
+  text-transform: capitalize;
+}
+.login-form-container .form-button a:hover {
+  background: rgb(89, 164, 230);
+  color: #fff;
+}
+
+.login-form-container form .box {
+  font-size: 18px;
+  width: 100%;
+  padding: 1rem;
+  color: #333;
+  margin: 0.6rem 0;
+  border: 0.1rem solid rgba(0, 0, 0, 0.3);
+  text-transform: none;
+  box-shadow: 0 0 2px solid rgb(89, 164, 230);
+}
+.login-form-container form .box:focus {
+  border: 2px solid rgb(89, 164, 230);
+}
+.login-form-container form .ctn {
+  width: 100%;
+  padding: 10px 20px;
+  color: #fff;
+  background: rgb(49, 147, 232);
+  border: none;
+}
+.login-form-container form p {
+  text-align: center;
+  font-size: 10px;
+  color: #666;
+  margin: 1rem 0;
+}
+.login-form-container form p a {
+  color: rgb(89, 164, 230);
+}
+/* HOME */
+.home {
+  min-height: 80vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-flow: column;
+  z-index: 0;
+  position: relative;
+}
+
+.home .content {
+  text-align: left;
+}
+.home .content h2 {
+  line-height: 1.2;
+  font-size: 32px;
+  padding: 12px 24px;
+  text-transform: capitalize;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.home .controls {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+}
+.home .controls .img-btn {
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.home .controls .img-btn.active {
+  background: #fff;
+  transform: scale(1.2);
+}
+.home .image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+.home .image-container img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+}
